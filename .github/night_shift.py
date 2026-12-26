@@ -85,12 +85,12 @@ def board(totals, month, lifetime):
 <path d="M32 359v58" stroke="#28577f" stroke-width="3"/>
 <path d="M245 389H1168M32 457H1168" stroke="#183753" stroke-width="1"/>''']
     positions = [312, 477, 656, 839, 1061]
-    labels = ["Threads", "Prompts", "Subagents", "T3 tokens", "Est. API value"]
+    labels = ["Threads", "Prompts", "Subagents", "Tokens", "Est. API value"]
     for x, label in zip(positions, labels, strict=True):
         parts.append(f'<text x="{x}" y="323" font-size="23" fill="#94badc">{label}</text>')
     for y, label, color, key in [
         (370, "Last 30d", "#88e1ff", "month"),
-        (429, f"From {since:%b} {since.day}", "#ffda8d", "history"),
+        (429, "Lifetime", "#ffda8d", "history"),
     ]:
         numbers = totals[key]
         if len(numbers) != 5 or not all(type(v) is int and v >= 0 for v in numbers):
@@ -107,7 +107,6 @@ def board(totals, month, lifetime):
 <text x="32" y="501" fill="#94badc">Coding time</text>
 <text x="231" y="501" fill="#88e1ff">Last 30d <tspan fill="#e1efff">{recent}</tspan></text>
 <text x="538" y="501" fill="#ffda8d">Lifetime <tspan fill="#e1efff">{all_time}</tspan></text>
-<text x="1168" y="501" fill="#94badc" text-anchor="end">Through {through:%b} {through.day}, {through.year}</text>
 </g></g>''')
     return "\n".join(parts)
 
