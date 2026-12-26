@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="458" viewBox="0 0 1200 458">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="528" viewBox="0 0 1200 528">
 <svg width="1200" height="288" viewBox="0 0 600 144" shape-rendering="crispEdges">
 <title>Night train</title><desc>A cat watches a train cross the harbour. Window colours reflect time in Codex, Claude Code and VS Code.</desc>
 <defs>
@@ -1807,25 +1807,33 @@
 <path fill="none" stroke="#030e22" stroke-width="1.1" d="M450 -8Q510 29 554 31L610 13 M468 -7Q518 30 558 37L605 29 M553 61Q584 69 611 63"/>
 <rect x="567" y="45" width="6" height="12" fill="#030e22" />
 </svg>
-<rect y="288" width="1200" height="170" fill="#041225"/>
+<rect y="288" width="1200" height="240" fill="#041225"/>
 <g font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">
-<path d="M42 359v58" stroke="#28577f" stroke-width="3"/>
-<path d="M243 389H1162" stroke="#15314e" stroke-width="1"/>
-<text x="354" y="323" font-size="25" fill="#94badc">AI sessions</text>
-<text x="580" y="323" font-size="25" fill="#94badc">Prompts</text>
-<text x="797" y="323" font-size="25" fill="#94badc">Tokens</text>
-<text x="1040" y="323" font-size="25" fill="#94badc">Coding time</text>
-<circle cx="42" cy="359" r="8" fill="#041225" stroke="#88e1ff" stroke-width="4"/>
-<text x="67" y="370" text-anchor="start" font-size="30" fill="#88e1ff">Last 30d</text>
-<text x="354" y="370" font-size="33" font-weight="600" fill="#e1efff">707</text>
-<text x="580" y="370" font-size="33" font-weight="600" fill="#e1efff">1,102</text>
-<text x="797" y="370" font-size="33" font-weight="600" fill="#e1efff">76.3M</text>
-<text x="1040" y="370" font-size="33" font-weight="600" fill="#e1efff">57h 45m</text>
-<circle cx="42" cy="418" r="8" fill="#041225" stroke="#ffda8d" stroke-width="4"/>
-<text x="67" y="429" text-anchor="start" font-size="30" fill="#ffda8d">Lifetime</text>
-<text x="354" y="429" font-size="33" font-weight="600" fill="#e1efff">5,785</text>
-<text x="580" y="429" font-size="33" font-weight="600" fill="#e1efff">16,425</text>
-<text x="797" y="429" font-size="33" font-weight="600" fill="#e1efff">14.0B</text>
-<text x="1040" y="429" font-size="33" font-weight="600" fill="#e1efff">9,309h 52m</text>
-</g>
+<path d="M32 359v58" stroke="#28577f" stroke-width="3"/>
+<path d="M245 389H1168M32 457H1168" stroke="#183753" stroke-width="1"/>
+<text x="312" y="323" font-size="23" fill="#94badc">Threads</text>
+<text x="477" y="323" font-size="23" fill="#94badc">Prompts</text>
+<text x="656" y="323" font-size="23" fill="#94badc">Subagents</text>
+<text x="839" y="323" font-size="23" fill="#94badc">T3 tokens</text>
+<text x="1061" y="323" font-size="23" fill="#94badc">Est. API value</text>
+<circle cx="32" cy="359" r="8" fill="#041225" stroke="#88e1ff" stroke-width="4"/>
+<text x="57" y="370" text-anchor="start" font-size="26" fill="#88e1ff">Last 30d</text>
+<text x="312" y="370" font-size="32" font-weight="600" fill="#e1efff">2,335</text>
+<text x="477" y="370" font-size="32" font-weight="600" fill="#e1efff">2,363</text>
+<text x="656" y="370" font-size="32" font-weight="600" fill="#e1efff">1,793</text>
+<text x="839" y="370" font-size="32" font-weight="600" fill="#e1efff">13.5B</text>
+<text x="1061" y="370" font-size="32" font-weight="600" fill="#e1efff">$6,683</text>
+<circle cx="32" cy="418" r="8" fill="#041225" stroke="#ffda8d" stroke-width="4"/>
+<text x="57" y="429" text-anchor="start" font-size="26" fill="#ffda8d">From Oct 4</text>
+<text x="312" y="429" font-size="32" font-weight="600" fill="#e1efff">4,365</text>
+<text x="477" y="429" font-size="32" font-weight="600" fill="#e1efff">6,335</text>
+<text x="656" y="429" font-size="32" font-weight="600" fill="#e1efff">3,146</text>
+<text x="839" y="429" font-size="32" font-weight="600" fill="#e1efff">25.2B</text>
+<text x="1061" y="429" font-size="32" font-weight="600" fill="#e1efff">$11,431</text>
+<g font-size="23" text-anchor="start">
+<text x="32" y="501" fill="#94badc">Coding time</text>
+<text x="231" y="501" fill="#88e1ff">Last 30d <tspan fill="#e1efff">57h 45m</tspan></text>
+<text x="538" y="501" fill="#ffda8d">Lifetime <tspan fill="#e1efff">9,309h 52m</tspan></text>
+<text x="1168" y="501" fill="#94badc" text-anchor="end">Through Dec 25, 2026</text>
+</g></g>
 </svg>
