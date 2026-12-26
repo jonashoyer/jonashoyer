@@ -1,21 +1,29 @@
-name: WakaTime
+name: Profile activity
 on:
-  schedule:
-    - cron: '0 4 * * *'
   workflow_dispatch:
+    inputs:
+      totals:
+        description: Aggregate T3 usage for the last 30 days and recorded history
+        required: true
+        type: string
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-activity
 
 jobs:
   refresh:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Update 30-day and lifetime stats
+      - name: Render aggregate T3 usage and WakaTime coding time
         env:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          PROFILE_TOTALS: ${{ inputs.totals }}
         run: python3 .github/night_shift.py
       - name: Publish only the banner
         run: |
@@ -23,5 +31,5 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Refresh WakaTime stats" -- night-shift.svg
+          git commit -m "Refresh profile activity" -- night-shift.svg
           git push
