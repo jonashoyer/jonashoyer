@@ -1,4 +1,4 @@
-"""Render T3 activity and WakaTime coding time."""
+"""Render provider usage and WakaTime coding time."""
 from datetime import date
 import json
 import math
@@ -36,8 +36,8 @@ def minutes(seconds):
 
 
 def duration(seconds):
-    h, m = divmod(minutes(seconds), 60)
-    return f"{h:,}h {m:02}m" if h else f"{m}m"
+    tracked = minutes(seconds)
+    return f"{(tracked+30)//60:,}h" if tracked >= 60 else f"{tracked}m"
 
 
 def window_colors(editors, count):
@@ -80,34 +80,28 @@ def board(totals, month, lifetime):
     through = date.fromisoformat(totals["through"])
     if since > through:
         raise ValueError("Invalid date range")
-    parts = ['''<rect y="288" width="1200" height="240" fill="#041225"/>
-<g font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">
-<path d="M32 359v58" stroke="#28577f" stroke-width="3"/>
-<path d="M245 389H1168M32 457H1168" stroke="#183753" stroke-width="1"/>''']
-    positions = [312, 477, 656, 839, 1061]
-    labels = ["Turns", "Prompts", "Subagents", "Tokens", "Est. API value"]
-    for x, label in zip(positions, labels, strict=True):
-        parts.append(f'<text x="{x}" y="323" font-size="23" fill="#94badc">{label}</text>')
-    for y, label, color, key in [
-        (370, "Last 30d", "#88e1ff", "month"),
-        (429, "Lifetime", "#ffda8d", "history"),
+    parts = ["""<rect y="288" width="1200" height="190" fill="#041225"/>
+<g font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="end">
+<path d="M32 376v63" stroke="#28577f" stroke-width="3"/>
+<path d="M222 407H925M968 407H1170M946 310V460" stroke="#183753" stroke-width="2"/>"""]
+    positions = (406, 627, 905, 1150)
+    headers = ("Sessions", "Tokens", "Est. API value", "Coding time")
+    for x, label in zip(positions, headers, strict=True):
+        parts.append(f'<text x="{x}" y="333" font-size="28" fill="#94badc">{label}</text>')
+    for y, label, color, ink, key, tracked in [
+        (376, "Last 30d", "#88e1ff", "#eef6ff", "month", month),
+        (439, "Lifetime", "#ffda8d", "#bcd4ea", "history", lifetime),
     ]:
         numbers = totals[key]
-        if len(numbers) != 5 or not all(type(v) is int and v >= 0 for v in numbers):
-            raise ValueError("Expected five nonnegative integers")
-        turns, prompts, agents, tokens, dollars = numbers
-        values = [f"{turns:,}", f"{prompts:,}", f"{agents:,}", compact_tokens(tokens), f"${dollars:,}"]
-        parts.append(f'<circle cx="32" cy="{y-11}" r="8" fill="#041225" stroke="{color}" stroke-width="4"/>')
-        parts.append(f'<text x="57" y="{y}" text-anchor="start" font-size="26" fill="{color}">{label}</text>')
+        if len(numbers) != 3 or not all(type(v) is int and v >= 0 for v in numbers):
+            raise ValueError("Expected three nonnegative integers")
+        sessions, tokens, dollars = numbers
+        values = (f"{sessions:,}", compact_tokens(tokens), f"${dollars:,}", duration(tracked["total_seconds"]))
+        parts.append(f'<circle cx="32" cy="{y}" r="8" fill="#041225" stroke="{color}" stroke-width="4"/>')
+        parts.append(f'<text x="56" y="{y+10}" text-anchor="start" font-size="29" fill="{color}">{label}</text>')
         for x, value in zip(positions, values, strict=True):
-            parts.append(f'<text x="{x}" y="{y}" font-size="32" font-weight="600" fill="#e1efff">{value}</text>')
-    recent = duration(month["total_seconds"])
-    all_time = duration(lifetime["total_seconds"])
-    parts.append(f'''<g font-size="23" text-anchor="start">
-<text x="32" y="501" fill="#94badc">Coding time</text>
-<text x="231" y="501" fill="#88e1ff">Last 30d <tspan fill="#e1efff">{recent}</tspan></text>
-<text x="538" y="501" fill="#ffda8d">Lifetime <tspan fill="#e1efff">{all_time}</tspan></text>
-</g></g>''')
+            parts.append(f'<text x="{x}" y="{y+13}" font-size="40" font-weight="600" fill="{ink}">{value}</text>')
+    parts.append("</g>")
     return "\n".join(parts)
 
 

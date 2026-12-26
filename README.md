@@ -1,1 +1,1 @@
-![A night train crosses the harbour. T3 activity, estimated API value at standard rates, and WakaTime coding time.](./night-shift.svg)
+![A cat watches a night train cross the harbour. Sessions, tokens, estimated API value and coding time for the last 30 days and lifetime.](./night-shift.svg)
