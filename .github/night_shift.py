@@ -85,7 +85,7 @@ def board(totals, month, lifetime):
 <path d="M32 359v58" stroke="#28577f" stroke-width="3"/>
 <path d="M245 389H1168M32 457H1168" stroke="#183753" stroke-width="1"/>''']
     positions = [312, 477, 656, 839, 1061]
-    labels = ["Threads", "Prompts", "Subagents", "Tokens", "Est. API value"]
+    labels = ["Turns", "Prompts", "Subagents", "Tokens", "Est. API value"]
     for x, label in zip(positions, labels, strict=True):
         parts.append(f'<text x="{x}" y="323" font-size="23" fill="#94badc">{label}</text>')
     for y, label, color, key in [
@@ -95,8 +95,8 @@ def board(totals, month, lifetime):
         numbers = totals[key]
         if len(numbers) != 5 or not all(type(v) is int and v >= 0 for v in numbers):
             raise ValueError("Expected five nonnegative integers")
-        threads, prompts, agents, tokens, dollars = numbers
-        values = [f"{threads:,}", f"{prompts:,}", f"{agents:,}", compact_tokens(tokens), f"${dollars:,}"]
+        turns, prompts, agents, tokens, dollars = numbers
+        values = [f"{turns:,}", f"{prompts:,}", f"{agents:,}", compact_tokens(tokens), f"${dollars:,}"]
         parts.append(f'<circle cx="32" cy="{y-11}" r="8" fill="#041225" stroke="{color}" stroke-width="4"/>')
         parts.append(f'<text x="57" y="{y}" text-anchor="start" font-size="26" fill="{color}">{label}</text>')
         for x, value in zip(positions, values, strict=True):

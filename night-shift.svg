@@ -1811,21 +1811,21 @@
 <g font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">
 <path d="M32 359v58" stroke="#28577f" stroke-width="3"/>
 <path d="M245 389H1168M32 457H1168" stroke="#183753" stroke-width="1"/>
-<text x="312" y="323" font-size="23" fill="#94badc">Threads</text>
+<text x="312" y="323" font-size="23" fill="#94badc">Turns</text>
 <text x="477" y="323" font-size="23" fill="#94badc">Prompts</text>
 <text x="656" y="323" font-size="23" fill="#94badc">Subagents</text>
 <text x="839" y="323" font-size="23" fill="#94badc">Tokens</text>
 <text x="1061" y="323" font-size="23" fill="#94badc">Est. API value</text>
 <circle cx="32" cy="359" r="8" fill="#041225" stroke="#88e1ff" stroke-width="4"/>
 <text x="57" y="370" text-anchor="start" font-size="26" fill="#88e1ff">Last 30d</text>
-<text x="312" y="370" font-size="32" font-weight="600" fill="#e1efff">2,335</text>
+<text x="312" y="370" font-size="32" font-weight="600" fill="#e1efff">6,370</text>
 <text x="477" y="370" font-size="32" font-weight="600" fill="#e1efff">2,363</text>
 <text x="656" y="370" font-size="32" font-weight="600" fill="#e1efff">1,793</text>
 <text x="839" y="370" font-size="32" font-weight="600" fill="#e1efff">13.5B</text>
 <text x="1061" y="370" font-size="32" font-weight="600" fill="#e1efff">$6,683</text>
 <circle cx="32" cy="418" r="8" fill="#041225" stroke="#ffda8d" stroke-width="4"/>
 <text x="57" y="429" text-anchor="start" font-size="26" fill="#ffda8d">Lifetime</text>
-<text x="312" y="429" font-size="32" font-weight="600" fill="#e1efff">4,365</text>
+<text x="312" y="429" font-size="32" font-weight="600" fill="#e1efff">12,904</text>
 <text x="477" y="429" font-size="32" font-weight="600" fill="#e1efff">6,335</text>
 <text x="656" y="429" font-size="32" font-weight="600" fill="#e1efff">3,146</text>
 <text x="839" y="429" font-size="32" font-weight="600" fill="#e1efff">25.2B</text>
