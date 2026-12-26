@@ -1,22 +1,27 @@
-name: Waka Stats
-
+name: WakaTime
 on:
   schedule:
     - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
-  update-readme-metrics:
-    name: Update Readme Metrics
+  refresh:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
-      - uses: anmol098/waka-readme-stats@master
-        with:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Update 30-day and lifetime stats
+        env:
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
-          SHOW_PROJECTS: False
-          SHOW_TIMEZONE: False
-          SHOW_LANGUAGE_PER_REPO: False
-          SHOW_PROFILE_VIEWS: False
-          SHOW_DAYS_OF_WEEK: False
-          SHOW_LOC_CHART: False
-          SYMBOL_VERSION: 1
+        run: python3 .github/night_shift.py
+      - name: Publish only the banner
+        run: |
+          git add night-shift.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh WakaTime stats" -- night-shift.svg
+          git push
