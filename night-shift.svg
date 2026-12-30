@@ -1817,15 +1817,15 @@
 <text x="1150" y="333" font-size="28" fill="#94badc">Coding time</text>
 <circle cx="32" cy="376" r="8" fill="#041225" stroke="#88e1ff" stroke-width="4"/>
 <text x="56" y="386" text-anchor="start" font-size="29" fill="#88e1ff">Last 30d</text>
-<text x="406" y="389" font-size="40" font-weight="600" fill="#eef6ff">2,376</text>
-<text x="627" y="389" font-size="40" font-weight="600" fill="#eef6ff">14.2B</text>
-<text x="905" y="389" font-size="40" font-weight="600" fill="#eef6ff">$7,666</text>
-<text x="1150" y="389" font-size="40" font-weight="600" fill="#eef6ff">55h</text>
+<text x="406" y="389" font-size="40" font-weight="600" fill="#eef6ff">2,468</text>
+<text x="627" y="389" font-size="40" font-weight="600" fill="#eef6ff">14.8B</text>
+<text x="905" y="389" font-size="40" font-weight="600" fill="#eef6ff">$8,060</text>
+<text x="1150" y="389" font-size="40" font-weight="600" fill="#eef6ff">53h</text>
 <circle cx="32" cy="439" r="8" fill="#041225" stroke="#ffda8d" stroke-width="4"/>
 <text x="56" y="449" text-anchor="start" font-size="29" fill="#ffda8d">Lifetime</text>
-<text x="406" y="452" font-size="40" font-weight="600" fill="#bcd4ea">5,184</text>
-<text x="627" y="452" font-size="40" font-weight="600" fill="#bcd4ea">28.9B</text>
-<text x="905" y="452" font-size="40" font-weight="600" fill="#bcd4ea">$14,977</text>
+<text x="406" y="452" font-size="40" font-weight="600" fill="#bcd4ea">5,324</text>
+<text x="627" y="452" font-size="40" font-weight="600" fill="#bcd4ea">29.9B</text>
+<text x="905" y="452" font-size="40" font-weight="600" fill="#bcd4ea">$15,491</text>
 <text x="1150" y="452" font-size="40" font-weight="600" fill="#bcd4ea">9,310h</text>
 </g>
 </svg>
