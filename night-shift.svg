@@ -1730,7 +1730,7 @@
 <rect x="228" y="87" width="4" height="1" fill="#ffefbc" opacity=".55"/>
 <rect x="234" y="87" width="4" height="5" fill="#87edfa" />
 <rect x="234" y="87" width="4" height="1" fill="#ffefbc" opacity=".55"/>
-<rect x="240" y="87" width="4" height="5" fill="#ff856f" />
+<rect x="240" y="87" width="4" height="5" fill="#87edfa" />
 <rect x="240" y="87" width="4" height="1" fill="#ffefbc" opacity=".55"/>
 <rect x="241" y="90" width="2" height="2" fill="#355178" />
 <rect x="246" y="87" width="4" height="5" fill="#87edfa" />
@@ -1817,15 +1817,15 @@
 <text x="1150" y="333" font-size="28" fill="#94badc">Coding time</text>
 <circle cx="32" cy="376" r="8" fill="#041225" stroke="#88e1ff" stroke-width="4"/>
 <text x="56" y="386" text-anchor="start" font-size="29" fill="#88e1ff">Last 30d</text>
-<text x="406" y="389" font-size="40" font-weight="600" fill="#eef6ff">2,347</text>
+<text x="406" y="389" font-size="40" font-weight="600" fill="#eef6ff">2,367</text>
 <text x="627" y="389" font-size="40" font-weight="600" fill="#eef6ff">14.1B</text>
-<text x="905" y="389" font-size="40" font-weight="600" fill="#eef6ff">$7,841</text>
-<text x="1150" y="389" font-size="40" font-weight="600" fill="#eef6ff">53h</text>
+<text x="905" y="389" font-size="40" font-weight="600" fill="#eef6ff">$7,838</text>
+<text x="1150" y="389" font-size="40" font-weight="600" fill="#eef6ff">50h</text>
 <circle cx="32" cy="439" r="8" fill="#041225" stroke="#ffda8d" stroke-width="4"/>
 <text x="56" y="449" text-anchor="start" font-size="29" fill="#ffda8d">Lifetime</text>
-<text x="406" y="452" font-size="40" font-weight="600" fill="#bcd4ea">5,381</text>
-<text x="627" y="452" font-size="40" font-weight="600" fill="#bcd4ea">30.4B</text>
-<text x="905" y="452" font-size="40" font-weight="600" fill="#bcd4ea">$15,815</text>
+<text x="406" y="452" font-size="40" font-weight="600" fill="#bcd4ea">5,491</text>
+<text x="627" y="452" font-size="40" font-weight="600" fill="#bcd4ea">30.6B</text>
+<text x="905" y="452" font-size="40" font-weight="600" fill="#bcd4ea">$15,978</text>
 <text x="1150" y="452" font-size="40" font-weight="600" fill="#bcd4ea">9,310h</text>
 </g>
 </svg>
